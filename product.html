@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Product Management - Glamour Gallery</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* === Footer Styling (matches site's botanical green theme) === */
+  footer {
+    display: block;
+    text-align: center;
+    background: linear-gradient(135deg, #1F4D3A 0%, #2D5A43 100%);
+    color: rgba(238, 245, 232, 0.85);
+    padding: 28px 20px;
+    margin-top: 60px;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -8px 30px rgba(31, 77, 58, 0.2);
+    font-size: 14px;
+    letter-spacing: 0.3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Background ambient orbs -->
+<div class="background-canvas" aria-hidden="true">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+  <div class="halftone-overlay"></div>
+</div>
+
+<div class="wrapper">
+  <!-- Floating Glassmorphic Top Header -->
+  <header id="mainHeader">
+    <div class="logo" data-magnetic>
+      <span>✦</span> Glamour Gallery
+    </div>
+    <nav>
+      <ul>
+        <li class="search-box-wrapper">
+          <svg viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5 5S7.01 5 9.5 16 11.99 14 9.5 14z"/>
+          </svg>
+          <input type="text" id="input" placeholder="Search products...">
+        </li>
+        <li><a href="home.html" data-magnetic>Home</a></li>
+        <li><a href="product.html" data-magnetic>Product</a></li>
+        <li><a href="customer_review.html" data-magnetic>Reviews</a></li>
+        <li><a href="login.html" data-magnetic>User Account</a></li>
+        <li><a href="inventory.html" data-magnetic>Inventory</a></li>
+        <li><a href="order.html" data-magnetic>Order</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="form-container">
+    <div class="form-section">
+      <!-- CREATE PRODUCT -->
+      <div class="form-card fade-in">
+        <h2>Create Product</h2>
+        <p class="form-card-description">Add a new product to the catalog</p>
+        <form action="update_product.php" method="post" novalidate>
+          <div class="input-group">
+            <input type="text" name="product_name" id="create-product_name" placeholder=" " required />
+            <label for="create-product_name">Product Name</label>
+          </div>
+          <div class="input-group">
+            <input type="number" name="price" id="create-price" placeholder=" " required />
+            <label for="create-price">Price</label>
+          </div>
+          <div class="input-group">
+            <input type="text" name="description" id="create-description" placeholder=" " required />
+            <label for="create-description">Description</label>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <input type="text" name="review_id" id="create-review_id" placeholder=" " required />
+              <label for="create-review_id">Review ID</label>
+            </div>
+            <div class="input-group">
+              <input type="number" name="order_id" id="create-order_id" placeholder=" " required />
+              <label for="create-order_id">Order ID</label>
+            </div>
+          </div>
+          <input type="submit" value="Register Product" class="btn-primary" />
+        </form>
+      </div>
+
+      <!-- UPDATE PRODUCT -->
+      <div class="form-card fade-in">
+        <h2>Update Product</h2>
+        <p class="form-card-description">Update existing product information</p>
+        <form action="update_product.php" method="post" novalidate>
+          <div class="input-group">
+            <input type="number" name="product_id" id="update-product_id" placeholder=" " required />
+            <label for="update-product_id">Product ID to update</label>
+          </div>
+          <div class="input-group">
+            <input type="text" name="product_name" id="update-product_name" placeholder=" " required />
+            <label for="update-product_name">Product Name</label>
+          </div>
+          <div class="input-group">
+            <input type="number" name="price" id="update-price" placeholder=" " required />
+            <label for="update-price">Price</label>
+          </div>
+          <div class="input-group">
+            <input type="text" name="description" id="update-description" placeholder=" " required />
+            <label for="update-description">Description</label>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <input type="text" name="review_id" id="update-review_id" placeholder=" " required />
+              <label for="update-review_id">Review ID</label>
+            </div>
+            <div class="input-group">
+              <input type="number" name="order_id" id="update-order_id" placeholder=" " required />
+              <label for="update-order_id">Order ID</label>
+            </div>
+          </div>
+          <input type="submit" value="Update Product" class="btn-secondary" />
+        </form>
+      </div>
+
+      <!-- DELETE PRODUCT -->
+      <div class="form-card fade-in">
+        <h2>Delete Product</h2>
+        <p class="form-card-description">Permanently remove a product from the catalog</p>
+        <form action="delete_product.php" method="post" onsubmit="return confirm('Are you sure you want to delete this product?');" novalidate>
+          <div class="input-group">
+            <input type="number" name="product_id" id="delete-product_id" placeholder=" " required />
+            <label for="delete-product_id">Product ID to delete</label>
+          </div>
+          <input type="submit" value="Delete Product" class="btn-danger" />
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="view-link">
+    <a href="read_products.php">View Product List</a>
+  </div>
+
+  <footer>
+    &copy; 2024 Glamour Gallery. All rights reserved.
+  </footer>
+</div>
+
+<script>
+  // Fade-in animation for form cards
+  document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.form-card');
+    cards.forEach((card, idx) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      setTimeout(() => {
+        card.style.transition = 'opacity 0.6s var(--ease-spring), transform 0.6s var(--ease-spring)';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, idx * 150);
+    });
+  });
+</script>
+
+</body>
+</html>

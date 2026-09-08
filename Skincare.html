@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skin Care Products - Glamour Gallery</title>
+  <style>
+    /* === Page Background === */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #EEF5E8; /* soft natural light green */
+      color: #1C2B22;
+      position: relative;
+      min-height: 100vh;
+      padding-bottom: 150px;
+      overflow-x: hidden;
+    }
+    /* Subtle natural sparkle background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(79, 122, 90, 0.08) 1px, transparent 1px),
+                  radial-gradient(circle, rgba(79, 122, 90, 0.08) 1px, transparent 1px);
+      background-position: 0 0, 25px 25px;
+      background-size: 50px 50px;
+      animation: sparkleMove 30s linear infinite;
+      z-index: 0;
+    }
+    @keyframes sparkleMove {
+      from { background-position: 0 0, 25px 25px; }
+      to { background-position: 50px 50px, 75px 75px; }
+    }
+
+    /* Wrapper for content */
+    .wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Navbar */
+    header {
+      background: linear-gradient(90deg, #1F4D3A, #4F7A5A);
+      box-shadow: 0 4px 15px rgba(31, 77, 58, 0.25);
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+    }
+
+    .logo {
+      font-family: 'Segoe UI Black', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: white;
+      letter-spacing: 2px;
+      user-select: none;
+      flex-grow: 1;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+      flex-grow: 2;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 6px 8px;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      height: 2px;
+      width: 100%;
+      background-color: #DCEBCF;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #DCEBCF;
+    }
+
+    nav ul li a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    #input {
+      padding: 7px 14px;
+      border-radius: 30px;
+      border: 1px solid #A8C3A0;
+      width: 180px;
+      font-weight: 600;
+      color: #1C2B22;
+      background: #ffffff;
+      outline: none;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    #input::placeholder {
+      color: #7E9988;
+      font-style: italic;
+    }
+
+    #input:focus {
+      border-color: #DCEBCF;
+      box-shadow: 0 0 8px 3px rgba(220, 235, 207, 0.6);
+    }
+
+    /* Main section */
+    main {
+      margin: 40px 0;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: #1F4D3A;
+      text-align: center;
+      margin-bottom: 40px;
+      text-shadow: 0 0 10px rgba(79, 122, 90, 0.15);
+    }
+
+    .back-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 30px 0 0;
+      padding: 10px 18px;
+      background: #ffffff;
+      color: #1F4D3A;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid rgba(79, 122, 90, 0.2);
+      border-radius: 30px;
+      box-shadow: 0 5px 15px rgba(31, 77, 58, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .back-arrow:hover {
+      background: #1F4D3A;
+      color: #ffffff;
+      transform: translateX(-4px);
+      box-shadow: 0 8px 20px rgba(31, 77, 58, 0.2);
+    }
+
+    .back-arrow svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .back-arrow:hover svg {
+      transform: translateX(-3px);
+    }
+
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    .product-item {
+      background: #ffffff;
+      border: 1px solid rgba(79, 122, 90, 0.15);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(31, 77, 58, 0.08);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s forwards, float 6s ease-in-out infinite;
+      animation-delay: var(--delay, 0s), 0s;
+      transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+      text-align: center;
+    }
+
+    .product-item:hover {
+      border-color: rgba(31, 77, 58, 0.4);
+      box-shadow: 0 14px 35px rgba(31, 77, 58, 0.18);
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .product-item img {
+      border-radius: 12px;
+      transition: box-shadow 0.4s ease, transform 0.4s ease;
+      display: block;
+      margin: 0 auto 15px;
+      max-width: 100%;
+      height: auto;
+      box-shadow: 0 5px 15px rgba(31, 77, 58, 0.12);
+      cursor: pointer;
+    }
+
+    .product-item img:hover {
+      box-shadow: 0 0 20px 8px rgba(79, 122, 90, 0.45);
+      transform: scale(1.1);
+    }
+
+    .product-item h3 {
+      color: #1F4D3A;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .product-item p {
+      font-weight: 700;
+      color: #4F7A5A;
+      font-size: 1.1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, #1F4D3A, #2D5A43);
+      color: #EEF5E8;
+      padding: 50px 20px 30px;
+      border-radius: 15px 15px 0 0;
+      max-width: 1200px;
+      margin: 40px auto 0;
+      box-shadow: 0 -4px 15px rgba(31, 77, 58, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .footer-section {
+      flex: 1 1 280px;
+      min-width: 280px;
+    }
+
+    .footer-section h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #DCEBCF;
+      border-bottom: 2px solid #DCEBCF;
+      padding-bottom: 6px;
+    }
+
+    .footer-section p,
+    .footer-section ul {
+      font-size: 15px;
+      line-height: 1.6;
+      color: rgba(238, 245, 232, 0.85);
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-section ul li a {
+      text-decoration: none;
+      display: inline-block;
+      background: #DCEBCF;
+      color: #1F4D3A;
+      width: 36px;
+      height: 36px;
+      line-height: 36px;
+      text-align: center;
+      border-radius: 50%;
+      font-weight: 700;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .footer-section ul li a:hover {
+      background: #4F7A5A;
+      color: #ffffff;
+      box-shadow: 0 0 8px #DCEBCF;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 13px;
+      color: rgba(220, 235, 207, 0.7);
+      flex-basis: 100%;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        justify-content: center;
+        gap: 15px;
+      }
+      nav ul {
+        justify-content: center;
+        gap: 15px;
+      }
+      .footer-container {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+      }
+      .footer-section {
+        min-width: 100%;
+      }
+      .product-list {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="logo">Glamour Gallery</div>
+      <nav>
+        <ul>
+          <li><input type="text" id="input" placeholder="Search skin care..." /></li>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="product.html">Product</a></li>
+          <li><a href="customer_review.html">Reviews</a></li>
+          <li><a href="login.html">User Account</a></li>
+          <li><a href="inventory.html">Inventory</a></li>
+          <li><a href="order.html">Order</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <a href="home.html" class="back-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back</a>
+      <section class="products">
+        <h2>Face Wash</h2>
+        <div class="product-list">
+          <div class="product-item" style="--delay: 0s;">
+            <img src="Skin Care/FaceWash/Active Scrub.webp" alt="Active Scrub" />
+            <h3>Active Scrub</h3>
+            <p>$10.00</p>
+          </div>
+          <div class="product-item" style="--delay: 0.3s;">
+            <img src="Skin Care/FaceWash/Aloe Vera.webp" alt="Aloe Vera" />
+            <h3>Aloe Vera</h3>
+            <p>$20.00</p>
+          </div>
+          <div class="product-item" style="--delay: 0.6s;">
+            <img src="Skin Care/FaceWash/Hydra.webp" alt="Hydra" />
+            <h3>Hydra</h3>
+            <p>$30.00</p>
+          </div>
+          <div class="product-item" style="--delay: 0.9s;">
+            <img src="Skin Care/FaceWash/Oil Control.webp" alt="Oil Control" />
+            <h3>Oil Control</h3>
+            <p>$25.00</p>
+          </div>
+          <div class="product-item" style="--delay: 1.2s;">
+            <img src="Skin Care/FaceWash/Perfect30.webp" alt="Perfect30's" />
+            <h3>Perfect30's</h3>
+            <p>$15.00</p>
+          </div>
+          <div class="product-item" style="--delay: 1.5s;">
+            <img src="Skin Care/FaceWash/Whitening.webp" alt="Whitening" />
+            <h3>Whitening</h3>
+            <p>$15.00</p>
+          </div>
+          <div class="product-item" style="--delay: 1.8s;">
+            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=500&fit=crop" alt="Organic Face Wash" />
+            <h3>Organic Face Wash</h3>
+            <p>$28.00</p>
+          </div>
+          <div class="product-item" style="--delay: 2.1s;">
+            <img src="https://images.unsplash.com/photo-1739131285874-8d545cffef95?w=400&h=500&fit=crop" alt="Green Tea Cleanser" />
+            <h3>Green Tea Cleanser</h3>
+            <p>$32.00</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="products">
+        <h2>Serums</h2>
+        <div class="product-list">
+          <div class="product-item" style="--delay: 0s;">
+            <img src="Skin Care/Serums/Even Out.webp" alt="Even Out" />
+            <h3>Even Out</h3>
+            <p>$10.00</p>
+          </div>
+          <div class="product-item" style="--delay: 0.3s;">
+            <img src="Skin Care/Serums/Exfoliating Face Scrub.webp" alt="Exfoliating Face Scrub" />
+            <h3>Exfoliating Face Scrub</h3>
+            <p>$20.00</p>
+          </div>
+          <div class="product-item" style="--delay: 0.6s;">
+            <img src="Skin Care/Serums/SOS spot gel.webp" alt="SOS spot gel" />
+            <h3>SOS spot gel</h3>
+            <p>$10.00</p>
+          </div>
+          <div class="product-item" style="--delay: 0.9s;">
+            <img src="Skin Care/Serums/retinol night.webp" alt="Retinol Night" />
+            <h3>Retinol Night</h3>
+            <p>$10.00</p>
+          </div>
+          <div class="product-item" style="--delay: 1.2s;">
+            <img src="Skin Care/Serums/extra lightening.webp" alt="Extra Lightening" />
+            <h3>Extra Lightening</h3>
+            <p>$10.00</p>
+          </div>
+          <div class="product-item" style="--delay: 1.5s;">
+            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=500&fit=crop" alt="Vitamin C Serum" />
+            <h3>Vitamin C Serum</h3>
+            <p>$48.00</p>
+          </div>
+          <div class="product-item" style="--delay: 1.8s;">
+            <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400&h=500&fit=crop" alt="Hyaluronic Acid Serum" />
+            <h3>Hyaluronic Acid Serum</h3>
+            <p>$42.00</p>
+          </div>
+          <div class="product-item" style="--delay: 2.1s;">
+            <img src="https://images.unsplash.com/photo-1773700596401-61bc77e0b436?w=400&h=500&fit=crop" alt="Botanical Anti-Aging Serum" />
+            <h3>Botanical Anti-Aging Serum</h3>
+            <p>$55.00</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="products">
+        <h2>Masks</h2>
+        <div class="product-list">
+          <div class="product-item" style="--delay: 0s;">
+            <img src="Skin Care/Mask/Charcoal scrub.webp" alt="Charcoal scrub" />
+            <h3>Charcoal scrub</h3>
+            <p>$10.00</p>
+          </div>
+          <div class="product-item" style="--delay: 0.3s;">
+            <img src="Skin Care/Mask/Purifying Clay.webp" alt="Purifying Clay" />
+            <h3>Purifying Clay</h3>
+            <p>$20.00</p>
+          </div>
+          <div class="product-item" style="--delay: 0.6s;">
+            <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=400&h=500&fit=crop" alt="Botanical Sheet Mask" />
+            <h3>Botanical Sheet Mask</h3>
+            <p>$18.00</p>
+          </div>
+          <div class="product-item" style="--delay: 0.9s;">
+            <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400&h=500&fit=crop" alt="Green Tea Mask" />
+            <h3>Green Tea Mask</h3>
+            <p>$22.00</p>
+          </div>
+          <div class="product-item" style="--delay: 1.2s;">
+            <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=400&h=500&fit=crop" alt="Honey & Oat Mask" />
+            <h3>Honey & Oat Mask</h3>
+            <p>$25.00</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <div class="footer-section">
+          <h3>About Us</h3>
+          <p>
+            Glamour Gallery Holding AG is a Swedish-Swiss multinational multi-level marketing company
+            that sells beauty and personal care products directly to consumers online through a
+            network of independent sellers.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Contact Us</h3>
+          <p>Email: glamourGallery@gmail.com</p>
+          <p>Phone: +44 7975 556677</p>
+          <p>Address: 4 Gulburg Town 12 street, Toronto, Canada</p>
+        </div>
+        <div class="footer-section">
+          <h3>Follow Us</h3>
+          <ul>
+            <li><a href="#" aria-label="Facebook">F</a></li>
+            <li><a href="#" aria-label="Twitter">T</a></li>
+            <li><a href="#" aria-label="Instagram">I</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Glamour Gallery. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Set stagger animation delays on product items per section with smaller delay for more items
+    window.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('.products');
+      sections.forEach(section => {
+        const products = section.querySelectorAll('.product-item');
+        products.forEach((product, i) => {
+          product.style.setProperty('--delay', `${i * 0.15}s`);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

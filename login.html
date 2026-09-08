@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>User Account Management - Glamour Gallery</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Override and extend the main styles for the login page */
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, var(--color-bg-cream) 0%, var(--color-bg-light) 100%);
+    color: var(--color-text-body);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Custom cursor for this page */
+  @media (pointer: fine) {
+    body {
+      cursor: none;
+    }
+    a, button, input, select, textarea, [role="button"], label, .card {
+      cursor: none !important;
+    }
+  }
+
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background: var(--color-primary-dark);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100000;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s ease, transform 0.08s ease;
+    will-change: transform, opacity;
+  }
+
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgba(79, 122, 90, 0.55);
+    background: rgba(168, 195, 160, 0.14);
+    backdrop-filter: blur(2px);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s var(--ease-spring), height 0.3s var(--ease-spring), background 0.3s ease, border-color 0.3s ease, opacity 0.3s ease, transform 0.15s ease-out;
+    will-change: transform, width, height;
+  }
+
+  .cursor-ring.is-hovering {
+    width: 58px;
+    height: 58px;
+    border-color: var(--color-primary-dark);
+    background: rgba(220, 235, 207, 0.35);
+    box-shadow: 0 0 20px rgba(168, 195, 160, 0.4);
+  }
+
+  .cursor-ring.is-clicking {
+    transform: translate(-50%, -50%) scale(0.82);
+    background: rgba(79, 122, 90, 0.45);
+  }
+
+  @media (pointer: coarse) {
+    .cursor-dot, .cursor-ring {
+      display: none !important;
+    }
+  }
+
+  /* Background ambient orbs */
+  .background-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.5;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .orb-1 {
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, #A8C3A0 0%, rgba(168, 195, 160, 0) 70%);
+    top: -10%;
+    left: 10%;
+  }
+
+  .orb-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #DCEBCF 0%, rgba(220, 235, 207, 0) 70%);
+    top: 45%;
+    right: -5%;
+  }
+
+  .orb-3 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, #C2DDB4 0%, rgba(194, 221, 180, 0) 70%);
+    bottom: -15%;
+    left: 5%;
+  }
+
+  .halftone-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(rgba(31, 77, 58, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Override header styling to match main site */
+  header {
+    margin-top: 18px;
+    margin-bottom: 24px;
+    padding: 14px 28px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 10px 30px rgba(31, 77, 58, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    position: sticky;
+    top: 16px;
+    z-index: 100;
+    transition: transform 0.4s var(--ease-spring), box-shadow 0.4s ease, border-color 0.4s ease;
+    will-change: transform, box-shadow;
+  }
+
+  header:hover {
+    border-color: var(--border-glass-hover);
+    box-shadow: 0 15px 40px rgba(31, 77, 58, 0.14), 0 0 20px rgba(168, 195, 160, 0.3);
+  }
+
+  .logo {
+    font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #1F4D3A 0%, #37634C 50%, #4F7A5A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+    cursor: pointer;
+    transition: transform 0.3s var(--ease-spring);
+  }
+
+  .logo span {
+    color: #4F7A5A;
+    -webkit-text-fill-color: #4F7A5A;
+  }
+
+  .logo:hover {
+    transform: scale(1.03);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1;
+  }
+
+  nav ul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+
+  nav ul li a {
+    position: relative;
+    color: var(--color-text-dark);
+    font-weight: 600;
+    font-size: 14.5px;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: var(--radius-full);
+    transition: all 0.3s var(--ease-spring);
+    display: inline-block;
+  }
+
+  nav ul li a:hover {
+    color: var(--color-primary-dark);
+    background: rgba(168, 195, 160, 0.22);
+    transform: translateY(-2px);
+  }
+
+  nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary-light));
+    transform: translateX(-50%);
+    border-radius: 2px;
+    transition: width 0.3s var(--ease-spring);
+  }
+
+  nav ul li a:hover::after {
+    width: calc(100% - 30px);
+  }
+
+  /* Main container */
+  .form-container {
+    flex-grow: 1;
+    padding: 50px 20px;
+  }
+
+  .form-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  /* Card styling - matches inventory.html reference design */
+  .form-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 36px 34px 40px;
+    width: 100%;
+    max-width: 360px;
+    flex: 1 1 320px;
+    box-shadow: 0 10px 30px rgba(31, 77, 58, 0.08);
+    border: 1px solid rgba(79, 122, 90, 0.08);
+  }
+
+  .form-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 8px;
+    color: #1F4D3A;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    font-size: 24px;
+  }
+
+  .form-card h2::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 24px;
+    border-radius: 3px;
+    background: #4F7A5A;
+    flex-shrink: 0;
+  }
+
+  .form-card-description {
+    margin: 0 0 28px;
+    color: #7E9988;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 14px;
+  }
+
+  .form-row .input-group {
+    flex: 1;
+  }
+
+  .input-group {
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    padding: 15px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(79, 122, 90, 0.15);
+    font-size: 14.5px;
+    font-family: inherit;
+    font-weight: 500;
+    outline: none;
+    background: #EEF5E8;
+    color: #1C2B22;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+  }
+
+  input::placeholder {
+    color: #8CA593;
+    font-weight: 500;
+  }
+
+  input:focus {
+    border-color: #4F7A5A;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(79, 122, 90, 0.12);
+  }
+
+  /* Labels are kept for accessibility but visually hidden; placeholder text carries the field name */
+  .input-group label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  input[type="submit"] {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 8px 20px rgba(31, 77, 58, 0.18);
+  }
+
+  input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(31, 77, 58, 0.26);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #1F4D3A 0%, #3C6B4E 100%);
+  }
+
+  .btn-secondary {
+    background: linear-gradient(135deg, #3C6B4E 0%, #7FAE85 100%);
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #C4574B 0%, #D97456 100%);
+    box-shadow: 0 8px 20px rgba(196, 87, 75, 0.25);
+  }
+
+  .btn-danger:hover {
+    box-shadow: 0 12px 26px rgba(196, 87, 75, 0.35);
+  }
+
+  .view-link {
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .view-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #1F4D3A;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(79, 122, 90, 0.25);
+    transition: all 0.3s ease;
+  }
+
+  .view-link a:hover {
+    background: #1F4D3A;
+    color: #ffffff;
+  }
+
+  /* Fade-in animation for form cards */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s var(--ease-spring, ease) forwards;
+  }
+
+  .form-card.fade-in:nth-child(1) { animation-delay: 0.1s; }
+  .form-card.fade-in:nth-child(2) { animation-delay: 0.2s; }
+  .form-card.fade-in:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  footer {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    color: var(--color-text-body);
+    padding: 25px 0;
+    text-align: center;
+    font-size: 15px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: 0 -8px 25px rgba(31, 77, 58, 0.08);
+    border-top: 1px solid var(--border-glass);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Background -->
+<div class="background-canvas">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+  <div class="halftone-overlay"></div>
+</div>
+
+<div class="wrapper">
+  <header>
+    <div class="logo" data-magnetic>
+      <span>✦</span> Glamour Gallery
+    </div>
+    <nav>
+      <ul>
+        <li><a href="home.html" data-magnetic>Home</a></li>
+        <li><a href="product.html" data-magnetic>Product</a></li>
+        <li><a href="customer_review.html" data-magnetic>Reviews</a></li>
+        <li><a href="login.html" data-magnetic>User Account</a></li>
+        <li><a href="inventory.html" data-magnetic>Inventory</a></li>
+        <li><a href="order.html" data-magnetic>Order</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="form-container">
+    <div class="form-section">
+      <div class="form-card fade-in">
+        <h2>Register User</h2>
+        <p class="form-card-description">Create a new user account in the system</p>
+        <form action="register_user.php" method="post" novalidate>
+          <div class="input-group"><input type="number" name="user_id" placeholder="User ID" required /><label>User ID</label></div>
+          <div class="input-group"><input type="text" name="order_history" placeholder="Order History" /><label>Order History</label></div>
+          <div class="input-group"><input type="number" name="phone1" placeholder="Phone" required /><label>Phone</label></div>
+          <div class="input-group"><input type="email" name="email" placeholder="Email" required /><label>Email</label></div>
+          <div class="input-group"><input type="password" name="password" placeholder="Password" required /><label>Password</label></div>
+          <div class="form-row">
+            <div class="input-group"><input type="number" name="house_no" placeholder="House No" /><label>House No</label></div>
+            <div class="input-group"><input type="number" name="street_no" placeholder="Street No" /><label>Street No</label></div>
+          </div>
+          <div class="form-row">
+            <div class="input-group"><input type="number" name="order_id" placeholder="Order ID" /><label>Order ID</label></div>
+            <div class="input-group"><input type="number" name="review_id" placeholder="Review ID" /><label>Review ID</label></div>
+          </div>
+          <input type="submit" value="Register User" class="btn-primary" />
+        </form>
+      </div>
+
+      <div class="form-card fade-in">
+        <h2>Update User</h2>
+        <p class="form-card-description">Update existing user information</p>
+        <form action="update_user.php" method="post" novalidate>
+          <div class="input-group"><input type="number" name="user_id" placeholder="User ID to update" required /><label>User ID to update</label></div>
+          <div class="input-group"><input type="text" name="order_history" placeholder="Order History" /><label>Order History</label></div>
+          <div class="input-group"><input type="number" name="phone1" placeholder="Phone" required /><label>Phone</label></div>
+          <div class="input-group"><input type="email" name="email" placeholder="Email" required /><label>Email</label></div>
+          <div class="input-group"><input type="password" name="password" placeholder="Password" required /><label>Password</label></div>
+          <div class="form-row">
+            <div class="input-group"><input type="number" name="house_no" placeholder="House No" /><label>House No</label></div>
+            <div class="input-group"><input type="number" name="street_no" placeholder="Street No" /><label>Street No</label></div>
+          </div>
+          <div class="form-row">
+            <div class="input-group"><input type="number" name="order_id" placeholder="Order ID" /><label>Order ID</label></div>
+            <div class="input-group"><input type="number" name="review_id" placeholder="Review ID" /><label>Review ID</label></div>
+          </div>
+          <input type="submit" value="Update User" class="btn-secondary" />
+        </form>
+      </div>
+
+      <div class="form-card fade-in">
+        <h2>Delete User</h2>
+        <p class="form-card-description">Permanently remove a user from the system</p>
+        <form action="delete_user.php" method="post" onsubmit="return confirm('Are you sure you want to delete this user?');" novalidate>
+          <div class="input-group"><input type="number" name="user_id" placeholder="User ID to delete" required /><label>User ID to delete</label></div>
+          <input type="submit" value="Delete User" class="btn-danger" />
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="view-link">
+    <a href="read_users.php">View User List</a>
+  </div>
+
+  <footer>
+    &copy; 2024 Glamour Gallery. All rights reserved.
+  </footer>
+</div>
+
+<script>
+  // Custom cursor functionality
+  document.addEventListener('DOMContentLoaded', () => {
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+    const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+    if (isFinePointer && cursorDot && cursorRing && !isTouch) {
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let ringX = mouseX;
+      let ringY = mouseY;
+      let cursorVisible = false;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        cursorDot.style.left = `${mouseX}px`;
+        cursorDot.style.top = `${mouseY}px`;
+
+        if (!cursorVisible) {
+          cursorVisible = true;
+          cursorDot.classList.remove('cursor-hidden');
+          cursorRing.classList.remove('cursor-hidden');
+        }
+      });
+
+      window.addEventListener('mouseleave', () => {
+        cursorVisible = false;
+        cursorDot.classList.add('cursor-hidden');
+        cursorRing.classList.add('cursor-hidden');
+      });
+
+      window.addEventListener('mousedown', () => {
+        cursorRing.classList.add('is-clicking');
+      });
+
+      window.addEventListener('mouseup', () => {
+        cursorRing.classList.remove('is-clicking');
+      });
+
+      // RAF Loop for elastic damping
+      const updateCursorPhysics = () => {
+        ringX += (mouseX - ringX) * 0.16;
+        ringY += (mouseY - ringY) * 0.16;
+
+        cursorRing.style.left = `${ringX}px`;
+        cursorRing.style.top = `${ringY}px`;
+
+        requestAnimationFrame(updateCursorPhysics);
+      };
+      updateCursorPhysics();
+
+      // Interactive Element Hover Detection
+      const hoverElements = document.querySelectorAll('a, button, input, .card');
+      hoverElements.forEach(el => {
+        el.addEventListener('mouseenter', () => cursorRing.classList.add('is-hovering'));
+        el.addEventListener('mouseleave', () => cursorRing.classList.remove('is-hovering'));
+      });
+
+      // Magnetic Attraction Physics
+      const magneticElements = document.querySelectorAll('[data-magnetic]');
+      magneticElements.forEach(el => {
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          const pullX = (e.clientX - centerX) * 0.25;
+          const pullY = (e.clientY - centerY) * 0.25;
+
+          el.style.transform = `translate(${pullX.toFixed(1)}px, ${pullY.toFixed(1)}px)`;
+        });
+
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = 'translate(0px, 0px)';
+          el.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+        });
+
+        el.addEventListener('mouseenter', () => {
+          el.style.transition = 'transform 0.1s ease-out';
+        });
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
