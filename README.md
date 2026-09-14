@@ -22,6 +22,21 @@ Live Website: https://ecommerce-website-green-three.vercel.app/
 
 ## Screenshots
 
+### Home
+![Home](screenshots/home_hero.png)
+
+### Featured Products
+![Featured Products](screenshots/featured_products.png)
+
+### Perfumes
+![Perfumes](screenshots/perfumes.png)
+
+### Shoes
+![Shoes](screenshots/shoes.png)
+
+### Inventory (Admin)
+![Inventory](screenshots/inventory.png)
+
 
 
 ## Installation
