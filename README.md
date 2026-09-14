@@ -1,6 +1,7 @@
 # E-Commerce Website
 
 A full-featured e-commerce web app that lets users browse products, add them to a cart, and complete purchases online.
+Live Website: https://ecommerce-website-green-three.vercel.app/
 
 ## Features
 
@@ -21,7 +22,7 @@ A full-featured e-commerce web app that lets users browse products, add them to 
 
 ## Screenshots
 
-*(Coming soon — screenshots will be added after deployment)*
+
 
 ## Installation
 
@@ -76,10 +77,4 @@ ecommerce-website/
 - [ ] Multi-vendor support
 - [ ] Discount codes and coupon system
 
-## License
 
-This project is licensed under the MIT License.
-
-## Contact
-
-Your Name – [your email or LinkedIn]
