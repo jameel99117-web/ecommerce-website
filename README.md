@@ -19,13 +19,13 @@ Live Website: https://ecommerce-website-green-three.vercel.app/
 - **Database:** MySQL
 - **Authentication:** [e.g. session-based / JWT]
 
-
+![Loading Screen](screenshots/glamour_gallery_loading_screen.png)
 ![Home](screenshots/glamour_gallery_home_hero.png)
 ![Featured Products](screenshots/glamour_gallery_featured_products.png)
 ![Perfumes](screenshots/glamour_gallery_perfumes.png)
 ![Shoes](screenshots/glamour_gallery_shoes.png)
 ![Inventory](screenshots/glamour_gallery_inventory.png)
-![Loading Screen](screenshots/glamour_gallery_loading_screen.png)
+
 
 ## Installation
 
